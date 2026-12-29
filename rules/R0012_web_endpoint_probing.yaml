@@ -1,0 +1,28 @@
+# R0012 — Web endpoint probing / reconnaissance sweep
+rule_id: R0012
+name: "Web Endpoint Probing"
+description: >
+  Multiple requests from one source marked as "probe" traffic against the web
+  family within a short window. A sweep of admin / backup / dotfiles paths is
+  step one of web exploitation and precedes targeted payload delivery.
+category: web
+severity: medium
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0043
+  technique: T1595
+  technique_name: "Active Scanning"
+time_window_seconds: 300
+threshold: 2
+group_by: source_ip
+conditions:
+  - field: category
+    operator: eq
+    value: web
+  - field: event_type
+    operator: like
+    value: "probe"
+false_positives:
+  - Uptime/availability monitors that sweep endpoints every few minutes; the
+    threshold and window concentrate on clustered bursts from a single source.

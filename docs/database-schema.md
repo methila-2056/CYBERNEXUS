@@ -1,6 +1,6 @@
 # CYBERNEXUS Database Design
 
-> **Status:** Design document (Phase 1). ORM models and migrations for the domain tables are implemented in Phase 3; this document is the normative design those phases implement.
+> **Status:** Design document (Phase 1), normative for all domain tables. ORM models + Alembic migrations implement it incrementally: events (Phase 3), detection (Phase 5), alerts/incidents (Phase 6), endpoints (Phase 7).
 
 ## 1. Design Goals
 

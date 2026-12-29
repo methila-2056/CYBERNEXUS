@@ -169,7 +169,12 @@ CYBERNEXUS/
 
 ## Installation
 
-> Phase 1 is a **foundation release**. It provides a running skeleton — authentication, ingestion, detection, and all functional modules arrive in later phases. See [docs/setup.md](docs/setup.md) for exact commands.
+> **Batch 1 (phases 2–7) is live:** authentication + RBAC, event ingestion,
+> SOC dashboard, detection engine (rules → matches), alerts + incidents
+> workflow, and endpoint inventory. Later phases deliver network security, web
+> lab, threat intel, MITRE, hunting, forensics, and so on. See
+> [docs/architecture.md](docs/architecture.md) for the phase roadmap and
+> [docs/setup.md](docs/setup.md) for exact commands.
 
 ### Prerequisites
 

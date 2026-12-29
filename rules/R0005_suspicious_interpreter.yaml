@@ -1,0 +1,28 @@
+# R0005 — Suspicious script interpreter execution
+rule_id: R0005
+name: "Suspicious Script Interpreter"
+description: >
+  Execution of common LOLBIN script interpreters (PowerShell, Python, WScript,
+  cscript) observed in the endpoint telemetry stream without an accompanying
+  whitelisted parent. Frequent component of tool-delivery and post-exploitation.
+category: execution
+severity: high
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0002
+  technique: T1059
+  technique_name: "Command and Scripting Interpreter"
+time_window_seconds: 120
+threshold: 1
+group_by: hostname
+conditions:
+  - field: event_type
+    operator: eq
+    value: process_created
+  - field: process_name
+    operator: like
+    value: "powershell"
+false_positives:
+  - Admin tooling running PowerShell for routine automation.
+  - Software installers invoking the interpreter during setup.

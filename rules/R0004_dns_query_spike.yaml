@@ -1,0 +1,24 @@
+# R0004 — Outbound DNS query spike (possible DNS tunneling / exfil)
+rule_id: R0004
+name: "DNS Query Spike"
+description: >
+  Sustained high-volume DNS queries from a single host can indicate command and
+  control beacons, DNS tunneling, or bulk exfiltration over the DNS channel.
+category: command-and-control
+severity: medium
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0011
+  technique: T1568
+  technique_name: "Dynamic Resolution"
+time_window_seconds: 300
+threshold: 50
+group_by: source_ip
+conditions:
+  - field: event_type
+    operator: eq
+    value: dns_query
+false_positives:
+  - Aggressive ad-blocking / malware-scanner resolvers.
+  - Video or update clients resolving many domains quickly.

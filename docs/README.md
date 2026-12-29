@@ -11,7 +11,7 @@ Every document explains both **how** a component works and **why** the design wa
 | networking.md | Network concepts used by the platform | ⏳ |
 | soc.md | SOC operations concepts | ⏳ |
 | siem.md | SIEM concepts and how CYBERNEXUS implements them | ⏳ |
-| detection-engineering.md | Writing, testing, and tuning detection rules | ⏳ Phase 5 |
+| detection-engineering.md | Writing, testing, and tuning detection rules | ✅ Phase 5 |
 | threat-intelligence.md | IOC management and enrichment | ⏳ Phase 12 |
 | mitre-attack.md | Using the MITRE ATT&CK framework | ⏳ Phase 13 |
 | threat-hunting.md | Analyst hunting methodology + syntax | ⏳ Phase 14 |
@@ -20,7 +20,7 @@ Every document explains both **how** a component works and **why** the design wa
 | vulnerability-management.md | Asset/CVE register methodology | ⏳ Phase 16 |
 | web-security.md | OWASP lab walkthrough + remediations | ⏳ Phase 9 |
 | endpoint-security.md | Endpoint telemetry and detection | ⏳ Phase 7 |
-| network-security.md | Network monitoring and detections | ⏳ Phase 8 |
+| network-security.md | Network monitoring and detections | ✅ Phase 8 |
 | cloud-security.md | Cloud audit telemetry (simulated first) | ⏳ Phase 18 |
 | container-security.md | Container findings analysis | ⏳ Phase 19 |
 | devsecops.md | CI/CD security gates | ⏳ Phase 20 |

@@ -1,0 +1,30 @@
+# R0003 — Network port scanning
+rule_id: R0003
+name: "Network Port Scan"
+description: >
+  A single host initiates many connections toward a target in a short window —
+  classic active reconnaissance (port scanning) behaviour.
+category: discovery
+severity: medium
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0007
+  technique: T1046
+  technique_name: "Network Service Scanning"
+time_window_seconds: 300
+threshold: 20
+group_by: source_ip
+aggregate: count_distinct
+distinct_field: destination_port
+conditions:
+  - field: event_type
+    operator: eq
+    value: connection
+  - field: connection_count
+    operator: gte
+    value: 1
+false_positives:
+  - Application health checks sweeping a subnet.
+  - Vulnerability scanners running with approval.
+  - Misconfigured load balancers probing backends.

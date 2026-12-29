@@ -1,0 +1,28 @@
+# R0011 — Path traversal / file disclosure
+rule_id: R0011
+name: "Path Traversal Attempt"
+description: >
+  A web request whose URL contains the encoded traversal sequence "..%2f".
+  Traversal escaping a web root can disclose files such as /etc/passwd or
+  application secrets outside the intended document tree.
+category: web
+severity: high
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0007
+  technique: T1083
+  technique_name: "File and Directory Discovery"
+time_window_seconds: 300
+threshold: 1
+group_by: hostname
+conditions:
+  - field: category
+    operator: eq
+    value: web
+  - field: url
+    operator: like
+    value: "..%2f"
+false_positives:
+  - Applications that legimately route paths containing "..%2f" (rare; review
+    and allow-list if the tutorial host legitimately serves such routes).

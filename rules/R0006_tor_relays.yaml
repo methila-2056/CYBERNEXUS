@@ -1,0 +1,33 @@
+# R0006 — Connection toward known anonymous / Tor relays
+rule_id: R0006
+name: "Anonymous Network Beacon"
+description: >
+  A host connects to destination addresses commonly used by anonymous networks
+  and Tor relays. Often a precursor to covert command-and-control or
+  exfiltration when such traffic is not expected from the asset.
+category: command-and-control
+severity: high
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0011
+  technique: T1090
+  technique_name: "Proxy"
+time_window_seconds: 300
+threshold: 1
+group_by: destination_ip
+conditions:
+  - field: event_type
+    operator: eq
+    value: connection
+  - field: destination_ip
+    operator: in
+    value:
+      - 104.244.72.0
+      - 185.220.101.0
+      - 192.42.116.0
+      - 199.58.81.0
+      - 146.70.0.0
+false_positives:
+  - Privacy-sensitive users intentionally using Tor.
+  - Public service dependencies reached through Tor exits.

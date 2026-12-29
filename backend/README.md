@@ -10,7 +10,7 @@ FastAPI application server for the CYBERNEXUS platform.
 - Security middleware (`app/core/security.py`) — security headers
 - Structured logging (`app/core/logging.py`)
 - Health endpoints — `/health` (liveness) and `/api/v1/health` (database-aware)
-- Alembic migration pipeline (baseline revision; domain tables arrive Phase 3)
+- Alembic migration pipeline (0001 baseline through 0006_endpoints; domain tables land phase by phase)
 
 **Domain modules** (auth, events, detection, alerts, incidents, …) are added phase by phase.
 **Detection/ML/Forensics modules** live in sibling packages (`../detection-engine`, `../ml-engine`, …) and are imported here as libraries in later phases.

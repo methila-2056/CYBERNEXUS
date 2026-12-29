@@ -34,9 +34,7 @@ class Settings(BaseSettings):
     # --- Database ---
     # Default expects the `postgres` service from docker-compose.yml.
     # Use `sqlite:///./cybernexus.db` (or `sqlite://` in tests) as a fallback.
-    database_url: str = (
-        "postgresql+psycopg://cybernexus:cybernexus@localhost:5432/cybernexus"
-    )
+    database_url: str = "postgresql+psycopg://cybernexus:cybernexus@localhost:5432/cybernexus"
 
     # --- Security ---
     # Override in .env with a long random value (never commit a real secret).
@@ -48,6 +46,18 @@ class Settings(BaseSettings):
     # --- JWT (used from Phase 2 onwards) ---
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 30
+
+    # --- Seeding (Phase 2) ---
+    # Demo accounts are created on startup with random passwords that are
+    # printed to the console once. In tests, set a fixed value so login
+    # assertions are deterministic.
+    seed_demo_users: bool = True
+    seed_demo_password: str | None = None
+
+    # --- Rate limiting (Phase 2 baseline; extended Phase 23) ---
+    login_rate_limit: int = 5
+    login_rate_window_seconds: int = 60
+    max_failed_logins: int = 5
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -1,0 +1,28 @@
+# R0008 — High-severity event with no host attribution
+rule_id: R0008
+name: "Unattributed High-Severity Event"
+description: >
+  A high- or critical-severity event with no hostname attribution cannot be
+  traced to an asset for containment. Such events must be reviewed and enriched
+  rather than silently dropped.
+category: incident-response
+severity: high
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0004
+  technique: T1059
+  technique_name: "Indicator Removal on Host"
+time_window_seconds: 60
+threshold: 1
+group_by: source_name
+conditions:
+  - field: severity
+    operator: in
+    value: [high, critical]
+  - field: hostname
+    operator: eq
+    value: null
+false_positives:
+  - Collector telemetry that legitimately lacks host attribution (e.g., passive
+    network probes recorded centrally).

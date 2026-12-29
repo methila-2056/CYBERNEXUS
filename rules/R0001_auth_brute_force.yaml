@@ -1,0 +1,29 @@
+# R0001 — SSH / authentication brute force
+rule_id: R0001
+name: "Authentication Brute Force"
+description: >
+  Multiple failed logins for a single target account (or repeated failures from
+  one source) within a short window. Raises for lateral-movement and
+  credential-guessing campaigns.
+category: credential-access
+severity: high
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0006
+  technique: T1110
+  technique_name: "Brute Force"
+time_window_seconds: 300
+threshold: 5
+group_by: source_ip
+conditions:
+  - field: event_type
+    operator: eq
+    value: authentication
+  - field: success
+    operator: eq
+    value: false
+false_positives:
+  - Misconfigured application retrying with an expired password.
+  - Health-check service probing an account repeatedly.
+  - Aggressive SIEM re-testing during migration windows.

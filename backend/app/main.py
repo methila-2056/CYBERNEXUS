@@ -4,20 +4,31 @@ Creates the FastAPI app with middleware, route registration, and global
 error handling. Uses an app *factory* so tests can build isolated instances.
 """
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
 from app.api.v1.router import api_router
 from app.core.config import get_settings
+from app.core.database import get_session_local
 from app.core.logging import setup_logging
 from app.core.security import SecurityHeadersMiddleware, register_exception_handlers
+from app.core.seeding import seed_initial_data
 
 
 def create_app() -> FastAPI:
     """Assemble and return a configured FastAPI application."""
     settings = get_settings()
     setup_logging(settings.log_level)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        # Idempotent: creates roles/permissions/demo users if missing.
+        with get_session_local()() as db:
+            seed_initial_data(db)
+        yield
 
     app = FastAPI(
         title=f"{settings.app_name} API",
@@ -29,6 +40,7 @@ def create_app() -> FastAPI:
         version=__version__,
         docs_url="/docs",
         redoc_url="/redoc",
+        lifespan=lifespan,
     )
 
     # CORS: only allow explicit browser origins (never a wildcard).

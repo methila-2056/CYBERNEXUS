@@ -1,29 +1,42 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Eye, EyeOff, ShieldCheck } from "lucide-react";
 
 import { useToast } from "@/components/ui/Toast";
+import { useAuth } from "@/lib/auth";
 
-/**
- * Login screen skeleton. Real authentication (JWT + RBAC) is implemented in
- * Phase 2; today the form validates shape and explains what ships next.
- */
+/** Real authentication (JWT + RBAC) wired to /api/v1/auth/login. */
 export function Login() {
   const { toast } = useToast();
+  const { login, state } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const from = (location.state as { from?: string } | null)?.from ?? "/";
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitting(true);
-    window.setTimeout(() => {
+    try {
+      await login(identifier, password);
+      toast("Signed in successfully.", "success");
+      navigate(from, { replace: true });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Sign-in failed.";
+      toast(message, "error");
+    } finally {
       setSubmitting(false);
-      toast("Authentication & RBAC are implemented in Phase 2.", "info");
-    }, 400);
+    }
   };
+
+  if (state.status === "authenticated") {
+    navigate(from, { replace: true });
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-abyss px-4">
@@ -64,7 +77,7 @@ export function Login() {
                 value={identifier}
                 onChange={(event) => setIdentifier(event.target.value)}
                 className="w-full rounded-md border border-edge bg-panel-2 px-3 py-2 text-sm text-ink outline-none focus:border-accent/60"
-                placeholder="analyst@cybernexus.local"
+                placeholder="analyst@cybernexus.dev"
               />
             </div>
 
@@ -100,13 +113,13 @@ export function Login() {
               disabled={submitting}
               className="w-full rounded-md bg-accent px-4 py-2 text-sm font-semibold text-abyss transition-opacity hover:opacity-90 disabled:opacity-60"
             >
-              {submitting ? "Checking…" : "Sign in"}
+              {submitting ? "Signing in…" : "Sign in"}
             </button>
           </form>
 
           <div className="mt-5 border-t border-edge pt-4 text-center text-[11px] text-faint">
-            Demo accounts (admin / analyst / engineer / viewer) are seeded in
-            Phase 2. Passwords are never shown or committed in plain text.
+            Demo accounts (admin / analyst / engineer / viewer) are seeded on
+            first boot; passwords are printed to the server console once.
           </div>
         </div>
       </div>

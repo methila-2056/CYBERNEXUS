@@ -195,18 +195,18 @@ The threat model of CYBERNEXUS itself is documented in `docs/threat-model.md`.
 
 ## 10. Development Phases (Roadmap)
 
-The project is built in 26 ordered phases. **Phase 1 (this release)** delivers the foundation only.
+The project is built in 26 ordered phases. **Batch 1 (phases 2–7)** and **Phase 8** are released in this milestone; phases 9+ follow.
 
 | Phase | Deliverable | Status |
 | --- | --- | --- |
 | 1 | Project foundation (this release) | ✅ |
-| 2 | Authentication + RBAC | ⏳ |
-| 3 | Database tables + event ingestion | ⏳ |
-| 4 | SOC dashboard | ⏳ |
-| 5 | Detection engine | ⏳ |
-| 6 | Alerts + incidents | ⏳ |
-| 7 | Endpoint security | ⏳ |
-| 8 | Network security | ⏳ |
+| 2 | Authentication + RBAC | ✅ |
+| 3 | Database tables + event ingestion | ✅ |
+| 4 | SOC dashboard | ✅ |
+| 5 | Detection engine | ✅ |
+| 6 | Alerts + incidents | ✅ |
+| 7 | Endpoint security | ✅ |
+| 8 | Network security | ✅ |
 | 9 | Web security lab | ⏳ |
 | 10 | Ransomware behaviour detection | ⏳ |
 | 11 | Phishing analysis | ⏳ |

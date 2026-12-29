@@ -37,7 +37,8 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { path: "/", label: "Overview", icon: LayoutDashboard, phase: 4 },
-  { path: "/monitoring", label: "Live Monitoring", icon: Activity, phase: 4 },
+  { path: "/monitoring", label: "Live Monitoring", icon: Activity, phase: 3 },
+  { path: "/detection", label: "Detection", icon: ShieldAlert, phase: 5 },
   { path: "/alerts", label: "Alerts", icon: BellRing, phase: 6 },
   { path: "/incidents", label: "Incidents", icon: Siren, phase: 6 },
   { path: "/endpoints", label: "Endpoints", icon: MonitorSmartphone, phase: 7 },

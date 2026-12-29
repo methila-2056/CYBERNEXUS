@@ -1,0 +1,28 @@
+# R0009 — SQL injection attempt
+rule_id: R0009
+name: "SQL Injection Attempt"
+description: >
+  A web request whose request URL contains a classic SQL injection taint
+  marker ("' or 1=1"). Crafted inputs can trick vulnerable queries into
+  returning all rows, bypassing filters, or estimating the query shape.
+category: web
+severity: high
+version: 1
+author: cybernexus
+mitre:
+  tactic: TA0001
+  technique: T1190
+  technique_name: "Exploit Public-Facing Application"
+time_window_seconds: 300
+threshold: 1
+group_by: hostname
+conditions:
+  - field: category
+    operator: eq
+    value: web
+  - field: url
+    operator: like
+    value: "' or 1=1"
+false_positives:
+  - String literals containing "' or 1=1" in training/captive material. The
+    lab isolates this signature to the tutorial target host.
